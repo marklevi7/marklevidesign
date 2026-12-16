@@ -169,6 +169,26 @@ that called it — guard the write or the page locks up.
 
 Implementation notes: the handoff drives patterns 1–4 through three.js, which it uses only to draw a fullscreen quad — port shaders onto raw WebGL2 instead (see `assets/patterns/`) so the site takes no CDN dependency. Every pattern must be theme-reactive: light and dark differ in both colour and motion. Mount patterns by script, never in markup, or React hydration drops them.
 
+## The About page voice (undo target)
+
+The About page speaks in the first person — the owner is a single freelancer, and the
+Webstudio export had shipped it as a consultancy "we" since the original import. The
+intro paragraph's bio went with it: it had been third person about himself ("The
+founder, Mark Levinson… He stays abreast"), which would have read as two different
+people once the "we" became "I".
+
+To put it back, revert the commit, or restore these five strings verbatim in
+`about.html`, `about/index.html` and the about bundle (all three, per the two-place
+rule):
+
+1. `Mark Levi Design, is a dynamic design consultancy for startups.`
+2. `We are driven by a passion to help bring new ideas to life.`
+3. `Our offer is simple: we provide anything visual a startup needs to create and promote impactful SaaS products. We empower startup founders and managers to bring their vision to life, launch quickly, and scale effectively.`
+4. `The founder, Mark Levinson, holds a Bachelor of Design degree from Bezalel Academy (B.Des), and has an Engineering background in Computer Science. Mark bridges the gap between development and design. His technical expertise and artistic insight enable innovative solutions to complex challenges. He stays abreast of industry standards and emerging technologies.`
+5. `successful products. We approach problem-solving with precision and creativity`
+
+(1) also dropped a stray comma after the name; restoring it restores the comma.
+
 ## The client logo strip
 
 Homepage only — the other pages carry the `scroll-x` CSS but no strip. A logo has
